@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Pecado Original dos Bancos: Ricardo Salinas e Por Que o Bitcoin Não Acabou | BSafe Bitcoin</title>
+<meta name="description" content="Resumo comentado da entrevista de Ricardo Salinas a Efrat Fenigson (You're The Voice) no Bitcoin Histórico, em El Salvador: bancos, previdência, impostos e por que o Bitcoin não acabou.">
+<style>
+  :root {
+    --bg: #0b0e11;
+    --bg-card: #14181d;
+    --accent: #f7931a;
+    --accent-soft: #f7931a22;
+    --text: #e8eaed;
+    --text-muted: #9aa3ad;
+    --border: #232a31;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  }
+  .topbar a.back { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .topbar a.back:hover { color: var(--text); }
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent);
+    font-weight: 700; font-size: 13px; padding: 8px 18px; border-radius: 999px;
+    cursor: pointer; font-family: inherit; transition: transform .15s ease, background .2s ease;
+  }
+  .share-btn:hover { background: var(--accent); color: #1a1300; transform: translateY(-1px); }
+  .share-wrap { position: relative; }
+  .share-menu {
+    position: absolute; top: calc(100% + 10px); right: 0;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 8px; min-width: 190px; box-shadow: 0 12px 32px rgba(0,0,0,.4);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s; z-index: 60;
+  }
+  .share-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+  .share-menu a, .share-menu button {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 10px 12px; border-radius: 8px; border: none; background: transparent;
+    color: var(--text); font-size: 14px; font-weight: 600; font-family: inherit;
+    text-decoration: none; cursor: pointer; text-align: left;
+  }
+  .share-menu a:hover, .share-menu button:hover { background: var(--accent-soft); color: var(--accent); }
+  .share-toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--accent); color: #1a1300; font-weight: 700; font-size: 14px;
+    padding: 12px 24px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease; z-index: 100;
+  }
+  .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* HERO */
+  .hero {
+    padding: 60px 24px 50px; text-align: center; border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse at top, var(--accent-soft) 0%, transparent 60%);
+  }
+  .hero .tag {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 999px; border: 1px solid var(--accent); margin-bottom: 24px;
+  }
+  .hero h1 { font-size: 38px; font-weight: 800; line-height: 1.25; margin-bottom: 16px; letter-spacing: -.5px; }
+  .hero h1 span { color: var(--accent); }
+  .hero .subtitle { font-size: 18px; color: var(--text-muted); max-width: 620px; margin: 0 auto 20px; }
+  .hero .meta { font-size: 13px; color: var(--text-muted); display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* CREDIT BOX */
+  .credit-box {
+    background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--accent);
+    border-radius: 12px; padding: 22px 26px; margin: 44px 0 28px;
+  }
+  .credit-box .label {
+    color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; display: block; margin-bottom: 8px;
+  }
+  .credit-box p { font-size: 15px; color: var(--text-muted); margin: 0; }
+  .credit-box strong { color: var(--text); }
+  .credit-box a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+
+  /* VIDEO */
+  .video-wrap {
+    position: relative; padding-top: 56.25%; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border); margin: 0 0 36px; background: #000;
+  }
+  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-facade { position: absolute; inset: 0; display: block; cursor: pointer; }
+  .video-facade img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    opacity: 0; transition: opacity .3s ease;
+  }
+  .video-facade img.ok { opacity: .85; }
+  .video-facade:hover img.ok { opacity: 1; }
+  .cover-fallback {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 24px;
+    background:
+      radial-gradient(circle at 20% 20%, #f7931a33 0%, transparent 45%),
+      radial-gradient(circle at 85% 90%, #f7931a22 0%, transparent 50%),
+      linear-gradient(135deg, #14181d 0%, #0b0e11 100%);
+  }
+  .cover-kicker { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+  .cover-title { font-size: 32px; font-weight: 800; color: #fff; line-height: 1.15; letter-spacing: -.5px; margin-bottom: 110px; }
+  .cover-title em { font-style: normal; color: var(--accent); margin: 0 12px; }
+  .cover-sub { position: absolute; bottom: 50px; font-size: 15px; color: var(--text-muted); font-style: italic; }
+  .play-btn {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: #1a1300;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; padding-left: 5px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.5); transition: transform .15s ease;
+  }
+  .video-facade:hover .play-btn { transform: translate(-50%, -50%) scale(1.08); }
+  .video-facade.has-cover .play-btn { top: 63%; }
+  .video-facade.has-thumb .play-btn { top: 50%; }
+  .video-caption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px;
+    background: linear-gradient(transparent, rgba(0,0,0,.85));
+    color: #fff; font-size: 14px; font-weight: 700;
+  }
+
+  /* CONTENT */
+  article h2 {
+    font-size: 26px; font-weight: 800; margin: 48px 0 18px; letter-spacing: -.3px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  article h2::before {
+    content: ""; display: inline-block; width: 6px; height: 26px;
+    background: var(--accent); border-radius: 3px; flex-shrink: 0;
+  }
+  article p { font-size: 17px; color: #d4d8dc; margin-bottom: 18px; }
+  article strong { color: #fff; font-weight: 700; }
+  article a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  article a:hover { border-bottom-color: var(--accent); }
+
+  .highlight-box {
+    background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 24px 28px; margin: 28px 0;
+  }
+  .highlight-box .label {
+    color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 10px; display: block;
+  }
+  .highlight-box p { margin-bottom: 0; }
+
+  blockquote {
+    border-left: 3px solid var(--accent); padding: 6px 0 6px 24px; margin: 28px 0;
+    font-size: 19px; font-style: italic; color: var(--text);
+  }
+  blockquote cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; color: var(--text-muted); }
+
+  /* TAX BARS */
+  .tax-bars { display: flex; flex-direction: column; gap: 12px; margin: 24px 0 14px; }
+  .tax-row { display: grid; grid-template-columns: 110px 1fr 48px; align-items: center; gap: 12px; font-size: 14px; }
+  .tax-row .country { color: var(--text); font-weight: 700; }
+  .tax-row .track { background: var(--border); border-radius: 999px; height: 12px; overflow: hidden; }
+  .tax-row .fill { background: var(--accent); height: 100%; border-radius: 999px; }
+  .tax-row .pct { color: var(--accent); font-weight: 800; text-align: right; }
+  .tax-note { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+
+  /* RECIPE */
+  .recipe { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 26px 0 30px; }
+  .recipe span {
+    background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent);
+    font-weight: 800; font-size: 14px; padding: 8px 16px; border-radius: 999px;
+  }
+  .recipe .arrow { background: none; border: none; color: var(--text-muted); padding: 8px 0; }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--accent-soft), transparent);
+    border: 1px solid var(--accent); border-radius: 16px; padding: 32px; text-align: center; margin: 48px 0 12px;
+  }
+  .cta h3 { color: var(--text); font-size: 22px; margin-bottom: 10px; }
+  .cta p { color: var(--text-muted); margin-bottom: 22px; }
+  .cta-button {
+    display: inline-block; background: var(--accent); color: #1a1300 !important; font-weight: 800;
+    font-size: 15px; padding: 14px 32px; border-radius: 999px; text-decoration: none; border: none !important;
+    transition: transform .15s ease;
+  }
+  .cta-button:hover { transform: translateY(-2px); }
+
+  .author-box {
+    display: flex; align-items: center; gap: 14px; margin-top: 40px; padding: 20px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  }
+  .author-avatar {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; color: #1a1300; flex-shrink: 0;
+  }
+  .author-info p { margin: 0; font-size: 14px; }
+  .author-info .name { font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .author-info .role { color: var(--text-muted); font-size: 13px; }
+  .disclaimer { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    .tax-row { grid-template-columns: 84px 1fr 42px; }
+    .cover-kicker { display: none; }
+    .cover-title { font-size: 21px; margin-bottom: 64px; }
+    .cover-title em { display: block; margin: 2px 0; font-size: 16px; }
+    .cover-sub { display: none; }
+    .play-btn { width: 52px; height: 52px; font-size: 19px; padding-left: 4px; }
+    .video-facade.has-cover .play-btn { top: 66%; }
+    .video-caption { font-size: 12px; padding: 10px 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="educacao.html" class="back">← Voltar ao site</a>
+    <div class="share-wrap">
+      <button class="share-btn" onclick="toggleShareMenu(event)">↗ Compartilhar</button>
+      <div class="share-menu" id="share-menu">
+        <a href="#" onclick="shareTo('whatsapp');return false;">WhatsApp</a>
+        <a href="#" onclick="shareTo('x');return false;">X (Twitter)</a>
+        <a href="#" onclick="shareTo('instagram');return false;">Instagram</a>
+        <button onclick="shareTo('copy')">Copiar link</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="share-toast" id="share-toast">Link copiado!</div>
+
+  <div class="hero">
+    <span class="tag">Entrevista · Economia · BSafe</span>
+    <h1>O pecado original dos bancos — e por que o <span>Bitcoin não acabou</span></h1>
+    <p class="subtitle">
+      Em El Salvador, o bilionário mexicano Ricardo Salinas falou sobre bancos, previdência,
+      impostos e o futuro do dinheiro. Estes são os pontos que mais importam para quem
+      quer proteger o próprio patrimônio.
+    </p>
+    <div class="meta">
+      <span>🎙️ Resumo de entrevista</span>
+      <span>⏱ 5 min de leitura</span>
+      <span>🟠 bsafebitcoin.org</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+
+      <div class="credit-box">
+        <span class="label">Crédito da entrevista</span>
+        <p>
+          Este artigo é um resumo comentado da entrevista
+          <strong>“Why Billionaire Ricardo Salinas Says It’s Not Over for Bitcoin”</strong>,
+          conduzida por <strong>Efrat Fenigson</strong> no canal
+          <a href="https://www.youtube.com/watch?v=KQ2LK1FzwLw" target="_blank" rel="noopener">You're The Voice</a>,
+          gravada no <strong>Bitcoin Histórico</strong>, no Palácio Nacional de San Salvador, e publicada em
+          17 de novembro de 2026. Todo o crédito pelo conteúdo original é da entrevistadora e do entrevistado.
+          As falas citadas aqui são traduções livres do inglês. Recomendamos assistir à entrevista completa.
+        </p>
+      </div>
+
+      <div class="video-wrap" id="video-wrap" data-id="KQ2LK1FzwLw">
+        <a class="video-facade has-cover" href="https://www.youtube.com/watch?v=KQ2LK1FzwLw" target="_blank" rel="noopener"
+           onclick="return playVideo(event)" aria-label="Assistir à entrevista">
+          <span class="cover-fallback" aria-hidden="true">
+            <span class="cover-kicker">Entrevista · Bitcoin Histórico · San Salvador</span>
+            <span class="cover-title">Ricardo Salinas<em>×</em>Efrat Fenigson</span>
+            <span class="cover-sub">“Is it over for Bitcoin?” — Não.</span>
+          </span>
+          <img src="https://i.ytimg.com/vi/KQ2LK1FzwLw/hqdefault.jpg"
+               alt="Ricardo Salinas em entrevista a Efrat Fenigson no Bitcoin Histórico"
+               onload="this.classList.add('ok');this.parentNode.classList.replace('has-cover','has-thumb')" onerror="this.remove()">
+          <span class="play-btn">▶</span>
+          <span class="video-caption">Assistir à entrevista · You're The Voice</span>
+        </a>
+      </div>
+
+      <p>
+        Ricardo Salinas é fundador e presidente do Grupo Salinas (TV Azteca, Banco Azteca, Elektra)
+        e uma das vozes mais conhecidas do Bitcoin na América Latina. Conversou com Efrat Fenigson pouco
+        antes de subir ao palco com uma palestra de título provocativo: <em>“Is It Over for Bitcoin?”</em>
+        (“O Bitcoin acabou?”). A resposta dele foi direta: <strong>não</strong>.
+      </p>
+
+      <h2>O “pecado original” do sistema bancário</h2>
+
+      <p>
+        A conversa começa pela crise bancária no Paraguai, mencionada pela entrevistadora, em que
+        correntistas ficaram sem acesso ao próprio dinheiro. Salinas separa duas coisas. Uma é
+        a má gestão ou o desvio de recursos, que segundo ele também pesou no caso. A outra é
+        um problema estrutural, presente em todos os bancos do mundo, que ele chama de
+        <strong>pecado original</strong>: captar dinheiro no curto prazo e emprestá-lo no longo prazo.
+      </p>
+
+      <p>
+        Na prática, quem deposita acredita que o dinheiro está disponível a qualquer momento.
+        Só que ele foi emprestado para financiar carros, imóveis e prédios. Por isso, todo banco
+        vive com um problema de liquidez embutido. Isso vale para o banco bem administrado e para o mal
+        administrado. A única alternativa seria o banco de reserva integral, e hoje nenhum banco funciona assim.
+      </p>
+
+      <div class="highlight-box">
+        <span class="label">A lição para o poupador</span>
+        <p>
+          Saldo bancário é uma promessa de pagamento, não um bem guardado em seu nome. Bitcoin em
+          autocustódia inverte essa lógica: o ativo está, de fato, sob seu controle. Não depende da
+          liquidez de ninguém nem da autorização de ninguém para ser usado.
+        </p>
+      </div>
+
+      <h2>Previdência: o pacto entre gerações foi rompido</h2>
+
+      <p>
+        Salinas lembra que uma aposentadoria é, no fundo, uma <strong>promessa</strong>, e que o valor
+        dela depende de quem promete. Segundo ele, as promessas públicas costumam valer pouco. No México,
+        antes da reforma de 1997, as aposentadorias eram pagas com impostos dos jovens, sem fundo
+        constituído. Ele chama isso de transferência de riqueza dos jovens para os velhos por decreto do
+        governo. Depois da reforma, cada trabalhador passou a ter uma conta individual, como os planos
+        401(k) americanos. Mesmo assim, ele alerta que um grande volume de poupança acumulada é sempre
+        um alvo tentador para governos.
+      </p>
+
+      <p>
+        Para ele, essa “traição do pacto intergeracional” é sintoma de um erro mais profundo: acreditar
+        que o Estado é pai e mãe de todos. Salinas defende que <strong>a família, e não o governo,
+        é quem de fato protege as pessoas</strong>. A promessa dele como pai de seis filhos e avô de
+        dez netos é simples: deixar o mundo um pouco melhor do que encontrou.
+      </p>
+
+      <div class="highlight-box">
+        <span class="label">O olhar previdenciário da BSafe</span>
+        <p>
+          O INSS funciona pelo mesmo regime de repartição que Salinas descreve: quem trabalha hoje
+          paga o benefício de quem já se aposentou. Com a população envelhecendo, essa conta fica
+          mais apertada a cada década. Não é motivo para abandonar a previdência pública. É motivo para
+          <strong>não depender apenas dela</strong> e construir uma reserva própria, sob seu controle,
+          que possa ser transmitida à próxima geração.
+        </p>
+      </div>
+
+      <h2>A mordida do imposto e os juros compostos</h2>
+
+      <p>
+        O primeiro conselho de Salinas aos jovens é estudar: descobrir o que está sendo feito com o
+        dinheiro e o futuro deles. O segundo é evitar a “mordida” tributária. Quem perde metade da renda
+        para impostos começa a vida compondo 50 em vez de 100. Ele citou um estudo próprio sobre quanto
+        do custo de um trabalhador fica com o governo:
+      </p>
+
+      <div class="tax-bars">
+        <div class="tax-row"><span class="country">Guatemala</span><div class="track"><div class="fill" style="width:5%"></div></div><span class="pct">5%</span></div>
+        <div class="tax-row"><span class="country">México</span><div class="track"><div class="fill" style="width:47%"></div></div><span class="pct">47%</span></div>
+        <div class="tax-row"><span class="country">França</span><div class="track"><div class="fill" style="width:60%"></div></div><span class="pct">60%</span></div>
+      </div>
+      <p class="tax-note">Números aproximados citados por Ricardo Salinas na entrevista.</p>
+
+      <p>
+        Em seguida vem a pergunta de onde guardar o que sobra. Salinas considera a carteira
+        clássica de 60% em ações e 40% em títulos um conselho ruim, que serve mais ao setor financeiro
+        do que ao investidor. É aí que ele coloca o Bitcoin. Mas faz uma ressalva honesta: os últimos
+        12 meses foram duríssimos para quem tem bitcoin, e <strong>investir é mais psicológico do que
+        financeiro</strong>. Quem não aguenta a queda vende no fundo e perde o capital.
+      </p>
+
+      <h2>O Estado do bem-estar e da guerra</h2>
+
+      <p>
+        Salinas retoma uma ideia que defende há anos: o dinheiro fiduciário é o que sustenta o Estado
+        grande, tanto o Estado militar quanto o Estado assistencial. Pelo <strong>efeito Cantillon</strong>,
+        conceito da Escola Austríaca, quem recebe primeiro o dinheiro novo (fornecedores de defesa e a
+        estrutura de programas sociais) sai na frente de todos os outros. Ele lembra que a dívida americana
+        saltou de cerca de US$ 25 trilhões para US$ 40 trilhões em quatro anos, sem fim à vista. E quanto
+        mais o governo deve, mais juros paga e menos sobra para todo o resto.
+      </p>
+
+      <blockquote>
+        “Os governos estão tomando emprestado muito mais do que deveriam, gastando muito mais do que
+        deveriam, e isso desvaloriza a moeda e tira dinheiro do bolso das pessoas.”
+        <cite>— Ricardo Salinas, em tradução livre</cite>
+      </blockquote>
+
+      <p>
+        Para ele, essa tese, que ele chama de “fraude fiat”, continua intacta. É por isso que o Bitcoin não
+        acabou: o problema que ele resolve segue aí. A adoção por países é lenta porque há muitos
+        interesses que vivem do sistema atual. Salinas contou que o presidente Nayib Bukele achava que
+        outros países seguiriam El Salvador rapidamente, e isso não aconteceu.
+      </p>
+
+      <h2>A receita da prosperidade</h2>
+
+      <p>
+        A entrevista também passa pelo México (130 milhões de habitantes, mais 40 milhões de origem
+        mexicana nos EUA, que enviam cerca de US$ 60 bilhões por ano em remessas, ou “amor”, como ele
+        diz), pelas eleições mexicanas de 2027 e 2030, pelo Haiti e pela República Dominicana.
+        No encerramento, Salinas resume sua visão em uma sequência simples:
+      </p>
+
+      <div class="recipe">
+        <span>Liberdade</span><span class="arrow">→</span>
+        <span>Inovação</span><span class="arrow">→</span>
+        <span>Competição</span><span class="arrow">→</span>
+        <span>Prosperidade</span>
+      </div>
+
+      <p>
+        O obstáculo, segundo ele, é sempre o mesmo terceiro intrometido, o Estado. Ele restringe a
+        liberdade, sufoca a inovação com regulação, protege os amigos e gasta mal o fruto do trabalho
+        alheio. A saída que ele propõe é um governo pequeno, voltado à lei, à ordem e à defesa.
+      </p>
+
+      <h2>O que levar desta conversa</h2>
+
+      <p>
+        Concorde-se ou não com todas as posições de Salinas, o recado central é muito próximo do que
+        a BSafe defende: <strong>informe-se, não terceirize a sua segurança financeira e
+        construa algo que a sua família possa herdar</strong>. Depósito bancário é promessa, aposentadoria
+        pública é promessa, moeda fiduciária é promessa. Bitcoin em autocustódia é posse.
+      </p>
+
+      <div class="cta">
+        <h3>Construa a sua reserva soberana</h3>
+        <p>
+          Aprenda a guardar bitcoin em autocustódia, com segurança e com planejamento sucessório,
+          orientado por quem entende de Bitcoin e de direito previdenciário e patrimonial.
+        </p>
+        <a href="https://bsafebitcoin.org" class="cta-button">Começar com a BSafe →</a>
+      </div>
+
+      <div class="author-box">
+        <div class="author-avatar">RB</div>
+        <div class="author-info">
+          <p class="name">Rafael Bered</p>
+          <p class="role">Advogado previdenciarista, mestre em economia, educador financeiro e fundador da BSafe Bitcoin</p>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        Resumo e comentários baseados na entrevista de Ricardo Salinas a Efrat Fenigson
+        (<a href="https://www.youtube.com/watch?v=KQ2LK1FzwLw" target="_blank" rel="noopener">You're The Voice</a>).
+        As opiniões atribuídas ao entrevistado são dele e foram traduzidas livremente. Os dados citados
+        são os apresentados por ele na entrevista e não foram verificados de forma independente.
+        Este conteúdo tem caráter exclusivamente educacional e não constitui recomendação de investimento
+        nem assessoria jurídica individualizada. Bitcoin é um ativo de alta volatilidade e envolve riscos.
+      </div>
+
+    </article>
+  </div>
+
+  <script>
+    const shareData = {
+      title: document.title,
+      text: 'O pecado original dos bancos e por que o Bitcoin não acabou: os pontos da entrevista de Ricardo Salinas a Efrat Fenigson. Artigo da BSafe Bitcoin.',
+      url: window.location.href
+    };
+    // Player do YouTube: carrega só ao clicar. Fora de http/https (ex.: arquivo aberto localmente),
+    // o YouTube recusa o embed (erro 153), então abre o vídeo no próprio YouTube.
+    function playVideo(e) {
+      if (!/^https?:$/.test(location.protocol)) return true;
+      e.preventDefault();
+      const wrap = document.getElementById('video-wrap');
+      const id = wrap.dataset.id;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = "Why Billionaire Ricardo Salinas Says It’s Not Over for Bitcoin — You're The Voice";
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      wrap.innerHTML = '';
+      wrap.appendChild(iframe);
+      return false;
+    }
+
+    function showToast(m) {
+      const t = document.getElementById('share-toast');
+      if (m) t.textContent = m;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function toggleShareMenu(e) {
+      e.stopPropagation();
+      document.getElementById('share-menu').classList.toggle('open');
+    }
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('share-menu');
+      if (menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('.share-btn')) {
+        menu.classList.remove('open');
+      }
+    });
+    function shareTo(target) {
+      document.getElementById('share-menu').classList.remove('open');
+      const url = encodeURIComponent(shareData.url);
+      const text = encodeURIComponent(shareData.text);
+      if (target === 'whatsapp') window.open(`https://wa.me/?text=${text}%20${url}`, '_blank', 'noopener');
+      else if (target === 'x') window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'noopener');
+      else if (target === 'instagram') {
+        navigator.clipboard.writeText(shareData.url).then(() => {
+          showToast('Link copiado! Cole no Instagram (Stories, bio ou DM)');
+          window.open('https://www.instagram.com/', '_blank', 'noopener');
+        }).catch(() => showToast('Não foi possível copiar o link'));
+      } else {
+        navigator.clipboard.writeText(shareData.url)
+          .then(() => showToast('Link copiado!'))
+          .catch(() => showToast('Não foi possível copiar o link'));
+      }
+    }
+  </script>
+
+</body>
+</html>
