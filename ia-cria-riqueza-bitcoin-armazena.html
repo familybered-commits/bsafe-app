@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A IA Cria a Riqueza. O Bitcoin Guarda. | BSafe Bitcoin</title>
+<meta name="description" content="Inteligência artificial e Bitcoin não são concorrentes. A IA vai gerar abundância e riqueza em escala; o Bitcoin, escasso, sem fronteiras e nativo da internet, é onde essa riqueza pode ser armazenada.">
+<style>
+  :root {
+    --bg: #0b0e11;
+    --bg-card: #14181d;
+    --accent: #f7931a;
+    --accent-soft: #f7931a22;
+    --text: #e8eaed;
+    --text-muted: #9aa3ad;
+    --border: #232a31;
+    --green: #16c784;
+    --red: #ea3943;
+    --blue: #4c8dff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a.back {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .topbar a.back:hover { color: var(--text); }
+
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent);
+    font-weight: 700; font-size: 13px; padding: 8px 18px; border-radius: 999px;
+    cursor: pointer; transition: transform 0.15s ease, background 0.2s ease; font-family: inherit;
+  }
+  .share-btn:hover { background: var(--accent); color: #1a1300; transform: translateY(-1px); }
+  .share-wrap { position: relative; }
+  .share-menu {
+    position: absolute; top: calc(100% + 10px); right: 0;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 8px; min-width: 190px; box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s; z-index: 60;
+  }
+  .share-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+  .share-menu a, .share-menu button {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 10px 12px; border-radius: 8px; border: none; background: transparent;
+    color: var(--text); font-size: 14px; font-weight: 600; font-family: inherit;
+    text-decoration: none; cursor: pointer; text-align: left;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .share-menu a:hover, .share-menu button:hover { background: var(--accent-soft); color: var(--accent); }
+  .share-menu .share-icon { width: 18px; height: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .share-menu .share-icon svg { width: 100%; height: 100%; }
+  .share-toast {
+    position: fixed; bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--accent); color: #1a1300; font-weight: 700; font-size: 14px;
+    padding: 12px 24px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease; z-index: 100;
+  }
+  .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* HERO */
+  .hero {
+    padding: 60px 24px 50px; text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse at top, var(--accent-soft) 0%, transparent 60%);
+  }
+  .hero .tag {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 999px; border: 1px solid var(--accent); margin-bottom: 24px;
+  }
+  .hero h1 { font-size: 38px; font-weight: 800; line-height: 1.25; margin: 0 auto 16px; letter-spacing: -0.5px; max-width: 720px; text-wrap: balance; }
+  .hero h1 span { color: var(--accent); }
+  .hero .subtitle { font-size: 18px; color: var(--text-muted); max-width: 620px; margin: 0 auto 20px; text-wrap: pretty; }
+  .hero .meta { font-size: 13px; color: var(--text-muted); display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* OPENING */
+  .opening-quote {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 32px; margin: 48px 0 36px; position: relative; overflow: hidden;
+  }
+  .opening-quote::before {
+    content: "\201C"; position: absolute; top: -10px; left: 20px;
+    font-size: 120px; color: var(--accent); opacity: 0.12; font-family: Georgia, serif; line-height: 1;
+  }
+  .opening-quote p { font-size: 19px; font-style: italic; color: var(--text); line-height: 1.7; margin-bottom: 16px; position: relative; z-index: 1; }
+  .opening-quote .quote-author { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; position: relative; z-index: 1; }
+
+  /* CONTENT */
+  article h2 {
+    font-size: 26px; font-weight: 800; margin: 48px 0 18px; letter-spacing: -0.3px;
+    line-height: 1.3; padding-left: 16px; position: relative;
+  }
+  article h2::before {
+    content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 5px;
+    background: var(--accent); border-radius: 3px;
+  }
+  article h3 { font-size: 20px; font-weight: 700; margin: 28px 0 12px; color: var(--accent); }
+  article p { font-size: 17px; color: #d4d8dc; margin-bottom: 18px; }
+  article p, blockquote, .principle-content p {
+    text-align: justify; text-justify: inter-word;
+    hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
+  }
+  .cta p, .sys-card p, .video-note { text-align: center; hyphens: manual; -webkit-hyphens: manual; }
+  article strong { color: #fff; font-weight: 700; }
+  article a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  article a:hover { border-bottom-color: var(--accent); }
+  article em { color: var(--text); }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 24px 28px; margin: 28px 0;
+  }
+  .highlight-box .label {
+    color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 10px; display: block;
+  }
+  .highlight-box p { margin-bottom: 0; font-size: 17px; }
+
+  /* ENGINE / VAULT CONTRAST */
+  .system-contrast {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    gap: 12px; margin: 28px 0 32px;
+  }
+  .sys-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px 18px; text-align: center;
+  }
+  .sys-card .sys-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+  .sys-card h4 { font-size: 14px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .sys-card.ai h4  { color: var(--blue); }
+  .sys-card.btc h4 { color: var(--accent); }
+  .sys-card p { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+  .plus-badge {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent-soft); border: 1px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: var(--accent); flex-shrink: 0;
+  }
+
+  /* MODES */
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 32px; }
+  .mode-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .mode-card.fiat { border-top: 3px solid var(--red); }
+  .mode-card.btc  { border-top: 3px solid var(--accent); }
+  .mode-card .mode-label { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; display: block; }
+  .mode-card.fiat .mode-label { color: var(--red); }
+  .mode-card.btc  .mode-label { color: var(--accent); }
+  .mode-card h4 { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 14px; line-height: 1.3; }
+  .mode-card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .mode-card li { font-size: 14px; color: var(--text-muted); padding-left: 20px; position: relative; line-height: 1.5; }
+  .mode-card.fiat li::before { content: "↓"; position: absolute; left: 0; color: var(--red); font-weight: 800; }
+  .mode-card.btc  li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+
+  @media (max-width: 600px) {
+    .modes { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+    .hero .subtitle { font-size: 16px; }
+    .container { padding: 0 20px 64px; }
+    article h2 { font-size: 22px; margin: 40px 0 16px; padding-left: 14px; }
+    article p { font-size: 16px; }
+    .highlight-box { padding: 20px 20px 20px 18px; }
+    blockquote { font-size: 17px; padding-left: 18px; }
+  }
+  @media (max-width: 520px) {
+    .system-contrast { grid-template-columns: 1fr; gap: 8px; }
+    .system-contrast .plus-badge { justify-self: center; }
+  }
+
+  /* PRINCIPLES */
+  .principles { display: flex; flex-direction: column; gap: 14px; margin: 24px 0 32px; }
+  .principle-item {
+    display: flex; gap: 18px; align-items: flex-start;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+  }
+  .principle-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent-soft); border: 1px solid var(--accent);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .principle-content h4 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .principle-content p { font-size: 15px; color: var(--text-muted); margin-bottom: 0; line-height: 1.6; }
+
+  /* VIDEO */
+  .video-wrap {
+    position: relative; padding-top: 56.25%; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border); margin: 32px 0 12px; background: #000;
+  }
+  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-facade { position: absolute; inset: 0; display: block; cursor: pointer; border: none !important; }
+  .cover-fallback {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 24px;
+    background:
+      radial-gradient(circle at 20% 20%, #f7931a33 0%, transparent 45%),
+      radial-gradient(circle at 85% 90%, #4c8dff22 0%, transparent 50%),
+      linear-gradient(135deg, #14181d 0%, #0b0e11 100%);
+  }
+  .cover-kicker { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+  .cover-title { font-size: 32px; font-weight: 800; color: #fff; line-height: 1.15; letter-spacing: -.5px; margin-bottom: 110px; }
+  .cover-title em { font-style: normal; color: var(--accent); margin: 0 12px; }
+  .cover-sub { position: absolute; bottom: 50px; font-size: 15px; color: var(--text-muted); font-style: italic; }
+  .play-btn {
+    position: absolute; top: 63%; left: 50%; transform: translate(-50%, -50%);
+    width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: #1a1300;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; padding-left: 5px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.5); transition: transform .15s ease;
+  }
+  .video-facade:hover .play-btn { transform: translate(-50%, -50%) scale(1.08); }
+  .video-caption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px;
+    background: linear-gradient(transparent, rgba(0,0,0,.85));
+    color: #fff; font-size: 14px; font-weight: 700; text-align: left;
+  }
+  .video-note { font-size: 14px !important; color: var(--text-muted) !important; margin: 0 0 32px !important; }
+
+  /* BLOCKQUOTE */
+  blockquote {
+    border-left: 3px solid var(--accent); padding: 6px 0 6px 24px; margin: 28px 0;
+    font-size: 19px; font-style: italic; color: var(--text);
+  }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--accent-soft), transparent);
+    border: 1px solid var(--accent); border-radius: 16px; padding: 32px;
+    text-align: center; margin: 48px 0 12px;
+  }
+  .cta h3 { color: var(--text); font-size: 22px; margin-bottom: 10px; }
+  .cta p  { color: var(--text-muted); margin-bottom: 22px; }
+  .cta-button {
+    display: inline-block; background: var(--accent); color: #1a1300;
+    font-weight: 800; font-size: 15px; padding: 14px 32px; border-radius: 999px;
+    text-decoration: none; transition: transform 0.15s ease; border: none;
+  }
+  .cta-button:hover { transform: translateY(-2px); }
+
+  /* FOOTER */
+  .disclaimer { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+  .author-box {
+    display: flex; align-items: center; gap: 14px; margin-top: 40px; padding: 20px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  }
+  .author-avatar {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; color: #1a1300; flex-shrink: 0;
+  }
+  .author-info p { margin: 0; font-size: 14px; }
+  .author-info .name { font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .author-info .role { color: var(--text-muted); font-size: 13px; }
+  @media (max-width: 600px) {
+    .container { padding: 0 20px 64px; }
+    article h2 { font-size: 22px; margin: 40px 0 16px; padding-left: 14px; }
+    article p { font-size: 16px; }
+    .highlight-box { padding: 20px 20px 20px 18px; }
+    blockquote { font-size: 17px; padding-left: 18px; }
+    .cover-kicker, .cover-sub { display: none; }
+    .cover-title { font-size: 21px; margin-bottom: 78px; white-space: nowrap; }
+    .cover-title em { margin: 0 8px; }
+    .play-btn { width: 52px; height: 52px; font-size: 19px; padding-left: 4px; top: 64%; }
+    .video-caption { font-size: 12px; padding: 10px 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="educacao.html" class="back">← Voltar ao site</a>
+    <div class="share-wrap">
+      <button class="share-btn" onclick="toggleShareMenu(event)">↗ Compartilhar</button>
+      <div class="share-menu" id="share-menu">
+        <a href="#" onclick="shareTo('whatsapp');return false;">
+          <span class="share-icon">
+            <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.86.5 3.6 1.43 5.1L2 22l5.16-1.5a9.84 9.84 0 0 0 4.87 1.28h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7-1.88-1.88-4.36-2.87-7.01-2.87Zm0 18.06h-.01a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.05.89.91-2.98-.2-.31a8.16 8.16 0 0 1-1.26-4.43c0-4.52 3.68-8.2 8.21-8.2 2.19 0 4.25.86 5.8 2.41a8.13 8.13 0 0 1 2.4 5.79c0 4.53-3.68 8.15-8.33 8.15Zm4.49-6.13c-.25-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06-1.45-.72-2.4-1.29-3.36-2.92-.25-.43.25-.4.72-1.34.08-.16.04-.3-.03-.43-.08-.12-.55-1.33-.76-1.83-.2-.48-.4-.42-.55-.42-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.25-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.7 2.59 4.12 3.53 2.04.79 2.45.66 2.9.62.45-.04 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.17-.4-.27Z"/></svg>
+          </span>
+          WhatsApp
+        </a>
+        <a href="#" onclick="shareTo('x');return false;">
+          <span class="share-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231ZM17.083 19.77h1.833L7.084 4.126H5.117Z"/></svg>
+          </span>
+          X (Twitter)
+        </a>
+        <a href="#" onclick="shareTo('instagram');return false;">
+          <span class="share-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+          </span>
+          Instagram
+        </a>
+        <button onclick="shareTo('copy')">
+          <span class="share-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          </span>
+          Copiar link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="share-toast" id="share-toast">Link copiado!</div>
+
+  <div class="hero">
+    <span class="tag">Tecnologia · Economia · BSafe</span>
+    <h1>A IA cria a riqueza. <span>O Bitcoin guarda.</span></h1>
+    <p class="subtitle">
+      Inteligência artificial e Bitcoin não disputam o mesmo lugar. Uma é o motor da abundância;
+      o outro é o cofre onde essa abundância pode ser preservada.
+    </p>
+    <div class="meta">
+      <span>🤖 IA &amp; Bitcoin</span>
+      <span>⏱ 8 min de leitura</span>
+      <span>🟠 bsafebitcoin.org</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <article>
+
+      <div class="opening-quote">
+        <p>"A inteligência artificial vai multiplicar o que conseguimos produzir. A pergunta que
+        quase ninguém faz é: em que moeda essa riqueza vai ser guardada — numa que se multiplica
+        junto, ou numa que não pode ser multiplicada?"</p>
+        <span class="quote-author">— Tese BSafe</span>
+      </div>
+
+      <p>
+        Nos últimos anos, uma narrativa ganhou força: a de que a inteligência artificial seria a
+        "nova grande tecnologia" que tornaria o Bitcoin obsoleto. O capital, a atenção e o talento
+        teriam migrado de um para o outro. Uma corrida em que só um pode vencer.
+      </p>
+
+      <p>
+        Essa leitura parte de um erro de categoria. <strong>IA e Bitcoin não fazem a mesma coisa,
+        e por isso não competem.</strong> A inteligência artificial é uma tecnologia de
+        <em>produção</em>: ela aumenta a quantidade de trabalho, conhecimento e bens que conseguimos
+        gerar com os mesmos recursos. O Bitcoin é uma tecnologia de <em>preservação</em>: ele
+        resolve o problema de guardar valor ao longo do tempo e do espaço, sem depender de ninguém.
+      </p>
+
+      <p>
+        Um cria. O outro armazena. E quanto mais um cria, mais importante se torna o outro.
+      </p>
+
+      <div class="system-contrast">
+        <div class="sys-card ai">
+          <span class="sys-icon">🤖</span>
+          <h4>Inteligência Artificial</h4>
+          <p>Motor de produtividade. Torna abundante o que era escasso: trabalho, conhecimento, código, serviços.</p>
+        </div>
+        <div class="plus-badge">+</div>
+        <div class="sys-card btc">
+          <span class="sys-icon">🔒</span>
+          <h4>Bitcoin</h4>
+          <p>Reserva de valor. Escasso por regra, sem fronteiras, nativo da internet. Guarda o que foi produzido.</p>
+        </div>
+      </div>
+
+      <h2>A IA é uma máquina de abundância</h2>
+
+      <p>
+        Toda grande revolução tecnológica fez a mesma coisa: reduziu o custo de produzir algo que
+        antes era caro. A imprensa barateou o conhecimento escrito. A máquina a vapor barateou a
+        força física. A internet barateou a distribuição de informação.
+      </p>
+
+      <p>
+        A IA vai além: ela barateia a própria <strong>capacidade cognitiva</strong>. Tarefas que
+        exigiam horas de um profissional qualificado — redigir, analisar, programar, traduzir,
+        diagnosticar, planejar — passam a ser feitas em minutos, a um custo marginal que tende a cair
+        ano após ano. Isso é produtividade em escala nunca vista. E produtividade, em economia, é o
+        nome técnico de riqueza.
+      </p>
+
+      <div class="highlight-box">
+        <span class="label">O ponto central</span>
+        <p>
+          Mais produtividade significa produzir mais com menos. Numa economia saudável, isso deveria
+          se traduzir em <strong>preços caindo</strong> e no poder de compra de cada pessoa subindo.
+          A tecnologia é, por natureza, deflacionária.
+        </p>
+      </div>
+
+      <h2>O problema: abundância medida numa régua elástica</h2>
+
+      <p>
+        Aqui está o detalhe que muda tudo. Se a tecnologia empurra os preços para baixo, por que o
+        custo de vida continua subindo? Porque a régua que usamos para medir o valor — a moeda
+        fiduciária — também está sendo esticada.
+      </p>
+
+      <p>
+        Os sistemas monetários atuais dependem de crédito crescente e de expansão contínua da base
+        monetária. Uma deflação causada pela tecnologia é vista como ameaça a esse modelo, e a
+        resposta tradicional é criar mais moeda. O empresário e autor Jeff Booth desenvolveu esse
+        argumento no livro <em>The Price of Tomorrow</em>: a tecnologia puxa os preços para baixo,
+        e a política monetária empurra de volta para cima, imprimindo dinheiro.
+      </p>
+
+      <div class="video-wrap" id="video-wrap" data-id="VRA8VIsO-rQ">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=VRA8VIsO-rQ" target="_blank" rel="noopener"
+           onclick="return playVideo(event)" aria-label="Assistir à entrevista de Jeff Booth no YouTube">
+          <span class="cover-fallback" aria-hidden="true">
+            <span class="cover-kicker">Entrevista · What Bitcoin Did</span>
+            <span class="cover-title">Jeff Booth<em>×</em>IA &amp; Bitcoin</span>
+            <span class="cover-sub">“AI, Bitcoin &amp; The Collapse of the Fiat Economy”</span>
+          </span>
+          <span class="play-btn">▶</span>
+          <span class="video-caption">Assistir à entrevista · What Bitcoin Did</span>
+        </a>
+      </div>
+      <p class="video-note">
+        Entrevista em inglês. No YouTube, ative as legendas automáticas em português no ícone ⚙️ do player.
+      </p>
+
+      <p>
+        O resultado prático é perverso. <strong>Os ganhos de produtividade que deveriam chegar a
+        quem poupa são capturados por quem está mais perto da emissão de moeda</strong> — governos,
+        bancos e grandes tomadores de crédito. É o velho efeito Cantillon, agora potencializado pela
+        maior onda de produtividade da história.
+      </p>
+
+      <blockquote>
+        Se a IA vai tornar tudo mais barato de produzir, guardar riqueza numa moeda que pode ser
+        criada sem limite é como encher um balde furado — o furo cresce na mesma medida da torneira.
+      </blockquote>
+
+      <div class="modes">
+        <div class="mode-card fiat">
+          <span class="mode-label">Riqueza da IA guardada em moeda fiduciária</span>
+          <h4>A abundância é diluída</h4>
+          <ul>
+            <li>A emissão de moeda neutraliza a queda natural de preços</li>
+            <li>O ganho de produtividade vai para quem está perto do crédito</li>
+            <li>Sua poupança perde poder de compra mesmo num mundo mais rico</li>
+            <li>Sujeita a fronteiras, controles de capital e bloqueios</li>
+          </ul>
+        </div>
+        <div class="mode-card btc">
+          <span class="mode-label">Riqueza da IA guardada em Bitcoin</span>
+          <h4>A abundância é capturada</h4>
+          <ul>
+            <li>A oferta fixa deixa a queda de preços aparecer</li>
+            <li>O ganho de produtividade chega a quem poupa</li>
+            <li>Cada unidade tende a comprar mais bens com o tempo</li>
+            <li>Portátil, global e sob seu controle direto</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Por que o Bitcoin é o cofre natural da era da IA</h2>
+
+      <p>
+        Se a IA vai gerar riqueza em escala global e digital, o lugar para guardá-la precisa ter as
+        mesmas características: ser global, ser digital — e, acima de tudo, não poder ser
+        multiplicado à vontade. Poucos ativos reúnem tudo isso. O Bitcoin foi desenhado exatamente
+        para esse papel.
+      </p>
+
+      <div class="principles">
+        <div class="principle-item">
+          <div class="principle-icon">💎</div>
+          <div class="principle-content">
+            <h4>Escassez que nem a IA consegue copiar</h4>
+            <p>A IA pode gerar textos, imagens, vídeos e código infinitamente. Quase tudo que é digital
+            se torna replicável a custo zero. O Bitcoin é a exceção: o limite de 21 milhões de
+            unidades é garantido por consenso e verificável por qualquer pessoa. Num mundo de cópias
+            infinitas, a escassez digital verdadeira passa a valer ainda mais.</p>
+          </div>
+        </div>
+        <div class="principle-item">
+          <div class="principle-icon">🌍</div>
+          <div class="principle-content">
+            <h4>Sem jurisdição, sem fronteira</h4>
+            <p>A riqueza gerada pela IA não respeita fronteiras: um serviço criado em Porto Alegre é
+            vendido em Tóquio no mesmo segundo. O Bitcoin acompanha esse movimento. Ele não pertence a
+            nenhum país, não depende de nenhum banco central e pode ser transferido para qualquer lugar
+            do mundo sem pedir permissão.</p>
+          </div>
+        </div>
+        <div class="principle-item">
+          <div class="principle-icon">⚡</div>
+          <div class="principle-content">
+            <h4>Nativo da internet</h4>
+            <p>O real, o dólar e o euro foram adaptados à internet por meio de camadas de bancos,
+            processadores e horários de funcionamento. O Bitcoin nasceu nela. Funciona 24 horas por dia,
+            7 dias por semana, liquida de forma final e, com a Lightning Network, permite pagamentos
+            instantâneos de valores ínfimos — exatamente o tipo de transação que serviços digitais
+            exigem.</p>
+          </div>
+        </div>
+        <div class="principle-item">
+          <div class="principle-icon">🔍</div>
+          <div class="principle-content">
+            <h4>Verificável num mundo de falsificações</h4>
+            <p>Com a IA, ficará cada vez mais difícil distinguir o que é real do que é fabricado:
+            documentos, vozes, rostos. O Bitcoin opera sob o princípio oposto — "não confie, verifique".
+            Cada transação e cada unidade pode ser conferida matematicamente. Confiança deixa de ser
+            necessária.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Máquinas também vão precisar de dinheiro</h2>
+
+      <p>
+        Há um ângulo que costuma passar despercebido. A IA está deixando de ser apenas uma ferramenta
+        que responde a perguntas e começando a agir: os chamados <strong>agentes de IA</strong> já
+        executam tarefas, contratam serviços, consomem dados e poder computacional em nome de
+        pessoas e empresas.
+      </p>
+
+      <p>
+        Esses agentes vão precisar pagar e receber. Mas um programa de computador não abre conta em
+        banco, não apresenta comprovante de residência e não passa por cadastro. O dinheiro tradicional
+        foi feito para humanos com CPF. O Bitcoin foi feito para qualquer entidade capaz de guardar
+        uma chave privada — e isso inclui software.
+      </p>
+
+      <div class="highlight-box">
+        <span class="label">Dinheiro sem permissão para uma economia de máquinas</span>
+        <p>
+          Uma economia em que milhões de agentes trocam valor entre si, em frações de centavo, a
+          qualquer hora e entre países, precisa de uma moeda programável, aberta e global. O Bitcoin
+          é a candidata mais sólida a esse papel — não por ideologia, mas por <strong>engenharia</strong>.
+        </p>
+      </div>
+
+      <h2>Complementares desde a energia</h2>
+
+      <p>
+        A convergência é também física. Tanto a mineração de Bitcoin quanto os centros de dados de IA
+        são, essencialmente, formas de transformar energia em algo de valor: uma em segurança monetária,
+        a outra em capacidade de computação. Ambas procuram energia barata, e várias mineradoras já
+        passaram a dividir infraestrutura entre as duas atividades.
+      </p>
+
+      <p>
+        Longe de serem rivais, as duas tecnologias formam um ciclo: <strong>a IA usa energia para
+        produzir riqueza; o Bitcoin usa energia para proteger a riqueza produzida.</strong>
+      </p>
+
+      <h2>A pergunta que importa para você</h2>
+
+      <p>
+        Não é preciso escolher um lado. A IA vai transformar o trabalho, as empresas e a forma como
+        geramos renda — e vale a pena aprender a usá-la. Mas a renda que você vai gerar nesse novo
+        mundo precisa ser guardada em algum lugar. E a escolha desse lugar vai decidir se você
+        participa da abundância ou se ela escorre pelo furo do balde.
+      </p>
+
+      <p>
+        Como advogado, acrescento um ponto prático: à medida que o patrimônio se torna digital, a
+        forma de guardá-lo passa a ser tão importante quanto o próprio patrimônio. Bitcoin em
+        autocustódia, com chaves bem distribuídas e um planejamento sucessório claro, é patrimônio
+        que ninguém pode bloquear e que sua família consegue herdar. Bitcoin mal guardado é risco.
+      </p>
+
+      <blockquote>
+        A IA vai produzir a maior onda de riqueza da história. O Bitcoin é onde essa riqueza pode
+        ficar a salvo da diluição, das fronteiras e dos intermediários.
+      </blockquote>
+
+      <div class="cta">
+        <h3>Prepare seu patrimônio para a era da IA</h3>
+        <p>
+          Aprenda a guardar Bitcoin com soberania: hardware wallet, autocustódia segura e
+          planejamento sucessório integrado — com orientação de quem entende de Bitcoin e de
+          direito patrimonial.
+        </p>
+        <a href="https://bsafebitcoin.org" class="cta-button">Começar com a BSafe →</a>
+      </div>
+
+      <div class="author-box">
+        <div class="author-avatar">RB</div>
+        <div class="author-info">
+          <p class="name">Rafael Bered</p>
+          <p class="role">Advogado previdenciarista, educador de mercado de capitais e fundador da BSafe Bitcoin</p>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        Este conteúdo tem caráter exclusivamente educacional e não constitui recomendação de investimento
+        nem assessoria jurídica individualizada. Bitcoin é um ativo de alta volatilidade e envolve riscos.
+        Faça sua própria pesquisa e consulte profissionais habilitados antes de tomar decisões patrimoniais.
+      </div>
+
+    </article>
+  </div>
+
+  <script>
+    const shareData = {
+      title: document.title,
+      text: 'A IA cria a riqueza. O Bitcoin guarda. Por que inteligência artificial e Bitcoin são complementares, não concorrentes. Artigo da BSafe Bitcoin.',
+      url: window.location.href
+    };
+
+    // Player do YouTube: carrega só ao clicar. Fora de http/https (arquivo aberto localmente),
+    // o YouTube recusa o embed (erro 153), então abre o vídeo no próprio YouTube.
+    function playVideo(e) {
+      if (!/^https?:$/.test(location.protocol)) return true;
+      e.preventDefault();
+      const wrap = document.getElementById('video-wrap');
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${wrap.dataset.id}?autoplay=1&rel=0`;
+      iframe.title = 'Jeff Booth | AI, Bitcoin, & The Collapse Of The Fiat Economy — What Bitcoin Did';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      wrap.innerHTML = '';
+      wrap.appendChild(iframe);
+      return false;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('share-toast');
+      if (message) toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(shareData.url).then(() => {
+        showToast('Link copiado!');
+      }).catch(() => {
+        showToast('Não foi possível copiar o link');
+      });
+    }
+
+    function toggleShareMenu(e) {
+      e.stopPropagation();
+      document.getElementById('share-menu').classList.toggle('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('share-menu');
+      if (menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('.share-btn')) {
+        menu.classList.remove('open');
+      }
+    });
+
+    function shareTo(target) {
+      document.getElementById('share-menu').classList.remove('open');
+      const url = encodeURIComponent(shareData.url);
+      const text = encodeURIComponent(shareData.text);
+      switch (target) {
+        case 'whatsapp':
+          window.open(`https://wa.me/?text=${text}%20${url}`, '_blank', 'noopener');
+          break;
+        case 'x':
+          window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'noopener');
+          break;
+        case 'instagram':
+          navigator.clipboard.writeText(shareData.url).then(() => {
+            showToast('Link copiado! Cole no Instagram (Stories, bio ou DM)');
+            window.open('https://www.instagram.com/', '_blank', 'noopener');
+          }).catch(() => showToast('Não foi possível copiar o link'));
+          break;
+        case 'copy':
+          copyLink();
+          break;
+      }
+    }
+  </script>
+
+</body>
+</html>
